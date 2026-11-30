@@ -85,7 +85,7 @@ Everything runs locally in the browser. No video is recorded or uploaded.
 Requirements: Python 3.9+ (for the build tool; standard library only), a webcam, and a Chromium-based browser (Chrome or Edge recommended). Node.js is optional and only needed for the checks and tests.
 
 ```bash
-git clone <your-repo-url>
+git clone your-repo-url
 cd steersight
 
 python build.py --serve        # builds dist/steersight.html and serves it
