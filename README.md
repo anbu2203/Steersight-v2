@@ -82,6 +82,10 @@ Everything runs locally in the browser. No video is recorded or uploaded.
 
 ## Quick start
 
+## USE THE CLOUD DEPLOYED WEBSITE FOR EASY-TRY-ON-GO
+
+## ANYWAYS IF YOU WANT TO TRY THE AIRMOUSE , GOTTA CLONE THE REPO AND USE IT IN LOCAL . FOLLOW THE BELOW GUIDE FOR DOIN :)
+
 Requirements: Python 3.9+ (for the build tool; standard library only), a webcam, and a Chromium-based browser (Chrome or Edge recommended). Node.js is optional and only needed for the checks and tests.
 
 ```bash
