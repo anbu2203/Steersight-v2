@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- build:banner -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SteerSight v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Oxanium:wght@600;800&display=swap">
+<!-- build:css --></head><body>
+<canvas id="bg"></canvas>
+<header><div class="lgw" data-logo></div>
+<div class="seg"><button data-m="drive" class="on">Drive</button><button data-m="studio">Studio</button><button data-m="filters">Filters</button><button data-m="paint">Paint</button><button data-m="explore">Explore</button></div>
+<div class="pills"><span class="pill" id="pc">Camera off</span><span class="pill" id="ph">Hands off</span><span class="pill" id="pf">Eyes off</span><span class="pill" id="pfps">0 FPS</span></div></header>
+<main>
+<section>
+ <div class="card stage"><video id="arv" muted playsinline></video><canvas id="gl"></canvas><canvas id="stu"></canvas><div id="exhud"></div><div id="excur"></div><div id="warn">Eyes off the road</div>
+  <div id="ovl"><div class="msg"><div class="lgw big" data-logo></div><h2 id="mt">Drive with your hands</h2><p id="mp">Hold both hands up as if gripping a wheel and turn them to steer. Turn your head to look around the cockpit.</p>
+  <button class="pri" id="go">Start with camera</button> <button id="kb">Play with keyboard</button></div></div></div>
+ <div class="tiles" data-for="drive">
+  <div class="card tile"><span>Speed km/h</span><b id="tsp">0</b></div><div class="card tile"><span>Score</span><b id="tsc">0</b></div>
+  <div class="card tile"><span>Gear</span><b id="tdi">3</b></div><div class="card tile"><span>Near misses</span><b id="tnm">0</b></div>
+  <div class="card tile"><span>Eyes on road</span><b id="tat">100%</b></div></div>
+</section>
+<aside>
+ <div class="card"><h3>Camera</h3><div class="cam"><video id="cam" muted playsinline></video><canvas id="ov"></canvas></div><button class="pri" id="camGo">Start camera</button><div id="toast"></div></div>
+ <div class="card" data-for="studio"><h3>Studio</h3>
+  <div class="row"><span>Region</span><select id="sMode" aria-label="Region"><option value="frame">Finger frame</option><option value="draw">Pinch draw</option></select></div>
+  <div class="row"><span>Frame shape</span><select id="sShape" aria-label="Frame shape"><option value="rect">Rectangle</option><option value="ell">Ellipse</option><option value="dia">Diamond</option></select></div>
+  <div class="row"><span>Effect</span><select id="sFx" aria-label="Effect"><option value="thermal">1 Thermal</option><option value="neon">2 Neon edges</option><option value="pixel">3 Pixelate</option><option value="glitch">4 Glitch</option><option value="invert">5 Invert</option><option value="matrix">6 Matrix rain</option><option value="stars">7 Starfield</option><option value="zoom">8 Magnify</option><option value="media">9 Your media</option></select></div>
+  <div class="row"><span>Strength</span><input type="range" id="sAmt" min="0" max="100" value="70" aria-label="Effect strength"><output></output></div>
+  <div class="row"><button id="sMedia">Upload media</button><button id="sClear">Clear</button></div>
+  <div class="row"><button class="snap">Snapshot</button><button class="rec">Record</button></div>
+  <p class="hint">Frame: make an L with thumb and index on both hands and pull them apart. Draw: pinch to draw, release to fill. Keys 1 to 9 pick an effect, C clears, P saves a picture.</p>
+  <input type="file" id="sFile" accept="image/*,video/*" hidden></div>
+  <div class="card" data-for="filters"><h3>Face filters</h3>
+  <div class="row"><span>Filter</span><select id="fFx" aria-label="Filter"><option value="dog">1 Dog</option><option value="cat">2 Cat</option><option value="winter">3 Winter snow</option><option value="cute">4 Cute hearts</option><option value="crown">5 Crown</option><option value="visor">6 Cyber visor</option><option value="none">0 None</option></select></div>
+  <div class="row"><button class="snap">Snapshot</button><button class="rec">Record</button></div>
+  <p class="hint">Look at the camera so your face is tracked. With the dog filter, open your mouth for the tongue. Keys 1 to 6 switch filters, P saves a picture.</p></div>
+ <div class="card" data-for="paint"><h3>Air paint</h3>
+  <div class="row"><button class="sw" data-c="#19e3ff" style="background:#19e3ff" aria-label="Cyan"></button><button class="sw" data-c="#ff2e88" style="background:#ff2e88" aria-label="Magenta"></button><button class="sw" data-c="#fcee09" style="background:#fcee09" aria-label="Yellow"></button><button class="sw" data-c="#6dff8a" style="background:#6dff8a" aria-label="Green"></button><button class="sw" data-c="#ff9a3c" style="background:#ff9a3c" aria-label="Orange"></button><button class="sw" data-c="#ffffff" style="background:#ffffff" aria-label="White"></button></div>
+  <div class="row"><span>Brush size</span><input type="range" id="pW" min="2" max="20" value="6" aria-label="Brush size"><output></output></div>
+  <div class="row"><span>Rainbow</span><input type="checkbox" id="pRb"></div>
+  <div class="row"><button id="pUndo">Undo</button><button id="pClear">Clear</button></div>
+  <div class="row"><button class="snap">Snapshot</button><button class="rec">Record</button></div>
+  <p class="hint">Pinch thumb and index to paint. Without a camera you can paint with the mouse. Keys: U undo, C clear, P save.</p></div>
+ <div class="card" data-for="explore"><h3>Explore world</h3>
+  <div class="row"><span>AR camera background</span><input type="checkbox" id="eAr"></div>
+  <div class="row"><span>Time of day</span><input type="range" id="eT" min="0" max="100" value="55" aria-label="Time of day"><output></output></div>
+  <div class="row"><button id="eRv">Reset view</button><button id="eRo">Reset objects</button></div>
+  <div class="row"><button class="snap">Snapshot</button><button class="rec">Record</button></div>
+  <p class="hint">Pinch an object to pick it up, move your hand, open the pinch to put it down. Pinch empty ground and drag to move. Fist and drag to rotate. Pinch with both hands and spread them to zoom. Peace sign walks forward. Bring the 5 crystals to the glowing pad. Mouse: left drag grabs, right drag rotates, wheel zooms.</p></div>
+ <div class="card" data-for="drive"><h3>Live input</h3>
+  <svg class="wheel" id="wh" width="84" height="84" viewBox="-42 -42 84 84"><g id="whg" fill="none" stroke="#19e3ff" stroke-width="5"><circle r="34"/><path d="M-34 0H34M0 0V34" stroke-width="4"/></g></svg>
+  <div class="row"><span>Steering</span><b id="vs">0.00</b></div><div class="bar"><i id="bs"></i></div>
+  <div class="row"><span>Head turn</span><b id="vy">0.00</b></div><div class="bar"><i id="by"></i></div>
+  <div class="row"><span>Hand angle</span><b id="va">0°</b></div><div class="row"><span>Vision time</span><b id="vm">0 ms</b></div></div>
+ <div class="card" data-for="drive"><h3>Controls</h3><div class="row"><button id="cal">Calibrate</button><button id="pz">Pause</button></div>
+  <div class="row"><span>Full lock angle</span><input type="range" min="30" max="90" data-k="lock" aria-label="Full lock angle"><output></output></div>
+  <div class="row"><span>Dead zone</span><input type="range" min="0" max="15" data-k="dead" aria-label="Dead zone"><output></output></div>
+  <div class="row"><span>Steering sensitivity</span><input type="range" min="0.5" max="2" step="0.1" data-k="sens" aria-label="Steering sensitivity"><output></output></div>
+  <div class="row"><span>Eye and head sensitivity</span><input type="range" min="0.5" max="2.5" step="0.1" data-k="eye" aria-label="Eye and head sensitivity"><output></output></div>
+  <div class="row"><span>Graphics</span><select data-k="q" aria-label="Graphics"><option value="0.5">Low</option><option value="0.75">Medium</option><option value="1">High</option></select></div>
+  <div class="row"><span>Frame rate</span><select data-k="fps" aria-label="Frame rate"><option value="60">60 FPS</option><option value="30">30 FPS</option></select></div>
+  <div class="row"><span>Engine sound</span><input type="checkbox" data-k="snd"></div>
+  <div class="row"><span>Camera size</span><select data-k="res" aria-label="Camera size"><option value="320">320x240</option><option value="640">640x480</option></select></div>
+  <div class="row"><span>Head look</span><input type="checkbox" data-k="pan"></div>
+  <div class="row"><span>Invert head look</span><input type="checkbox" data-k="inv"></div>
+  <div class="row"><span>Eye tracking</span><input type="checkbox" data-k="eyes"></div>
+  <div class="row"><span>Show landmarks</span><input type="checkbox" data-k="lm"></div>
+  <p style="color:var(--mut);margin:8px 0 0;font-size:12.5px">Keyboard: A/D steer, W accelerates, S brakes, Space pauses, R restarts.</p></div>
+</aside></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<!-- build:js --></body></html>

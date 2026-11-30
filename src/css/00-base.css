@@ -1,0 +1,48 @@
+/* 00-base.css - Design tokens, page base, animated-background canvas, reduced-motion rule */
+:root {
+  --bg:#07060d;
+  --pan:rgba(15,12,26,.84);
+  --ln:#2f2748;
+  --ink:#eceaf7;
+  --mut:#948dad;
+  --amb:#fcee09;
+  --cy:#19e3ff;
+  --bad:#ff2e88;
+  --cut:12px;
+}
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:14px/1.45 'Chakra Petch',Bahnschrift,'Segoe UI',system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+body:after {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:5;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);
+}
+
+#bg {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-2;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {
+    transition:none!important;
+    animation:none!important;
+  }
+}

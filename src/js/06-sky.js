@@ -1,0 +1,7 @@
+/* 06-sky.js - Sky dome, sun, clouds, lighting */
+/* sky, sun, clouds, light */
+const sky=new THREE.Mesh(new THREE.SphereGeometry(400,16,10),new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,depthWrite:false,map:new THREE.CanvasTexture(cv(4,256,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2f68b3');g.addColorStop(.45,'#7fb1e3');g.addColorStop(.52,'#d6e4ee');g.addColorStop(1,'#d6e4ee');x.fillStyle=g;x.fillRect(0,0,w,h)}))}));sky.renderOrder=-1;sc.add(sky);
+const sunS=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(radial(128,[[0,'rgba(255,250,225,1)'],[.18,'rgba(255,240,190,.9)'],[.5,'rgba(255,220,150,.25)'],[1,'rgba(255,220,150,0)']])),fog:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sunS.scale.set(130,130,1);sunS.position.set(-110,95,-330);sc.add(sunS);
+const cT=new THREE.CanvasTexture(radial(128,[[0,'rgba(255,255,255,.85)'],[.6,'rgba(255,255,255,.35)'],[1,'rgba(255,255,255,0)']])),clouds=[];
+for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:cT,fog:false,transparent:true,depthWrite:false,opacity:.55+Math.random()*.4}));s.scale.set(80+Math.random()*80,28+Math.random()*16,1);s.position.set(-320+Math.random()*640,70+Math.random()*50,-250-Math.random()*120);sc.add(s);clouds.push(s)}
+sc.add(new THREE.HemisphereLight(0xcfe3ff,0x6a7a55,.85));const dl=new THREE.DirectionalLight(0xfff0d6,.75);dl.position.set(-40,60,20);sc.add(dl);
