@@ -85,8 +85,8 @@ Everything runs locally in the browser. No video is recorded or uploaded.
 Requirements: Python 3.9+ (for the build tool; standard library only), a webcam, and a Chromium-based browser (Chrome or Edge recommended). Node.js is optional and only needed for the checks and tests.
 
 ```bash
-git clone your-repo-url
-cd steersight
+git https://github.com/anbu2203/Steersight-v2
+cd steersight-v2
 
 python build.py --serve        # builds dist/steersight.html and serves it
 # open http://localhost:8000/steersight.html and click "Start with camera"
@@ -191,6 +191,7 @@ Panel: **AR camera background** (shows the camera behind the world), **Time of d
 ### Run it
 
 ```bash
+cd steersight-v2
 pip install -r desktop/requirements.txt        # opencv-python, mediapipe (add pyautogui on macOS / Linux)
 python desktop/steersight_desktop.py --self-test   # no camera, nothing is sent: checks the install and the engine
 python desktop/steersight_desktop.py --dry-run --preview   # real camera, prints actions instead of sending them
@@ -695,3 +696,11 @@ Ideas: worker-based vision, gesture throttle, curved roads and night mode, a liv
 - The One-Euro filter is from Casiez, Roussel and Vogel, "1 Euro Filter: A Simple Speed-based Low-pass Filter for Noisy Input in Interactive Systems" (CHI 2012).
 
 Add your own licence file for the SteerSight code before publishing the repository.
+
+---
+
+## USED VERCEL V0 AGENT FOR FREE DEPLOYEMENT IN CLOUD
+
+---
+
+## MADE COMPLETELY BY ANBU , SHESANTH WITH HELP OF CLAUDE & VS CODE :)
