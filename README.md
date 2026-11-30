@@ -699,7 +699,7 @@ Add your own licence file for the SteerSight code before publishing the reposito
 
 ---
 
-## USED VERCEL V0 AGENT FOR FREE DEPLOYEMENT IN CLOUD
+## USED VERCEL V0 AGENT FOR FREE DEPLOYMENT IN CLOUD
 
 ---
 
