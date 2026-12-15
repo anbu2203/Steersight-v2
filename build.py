@@ -88,6 +88,9 @@ def build(out: pathlib.Path, minify: bool = False) -> pathlib.Path:
     )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    public = ROOT / "public"
+    if public.is_dir():
+        shutil.copytree(public, out.parent, dirs_exist_ok=True)
     print(f"built {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}  ({len(html) / 1024:.1f} KB)")
     return out
 
