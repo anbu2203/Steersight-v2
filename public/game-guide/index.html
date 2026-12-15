@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060d">
+  <meta name="description" content="Learn how to play SteerSight: steer a 3D driving game with hand gestures, use keyboard controls, try creative camera modes, and troubleshoot webcam setup.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://steersight-v2.vercel.app/game-guide/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307060d'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23fcee09' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='10' fill='none' stroke='%2319e3ff' stroke-width='3'/%3E%3C/svg%3E">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SteerSight">
+  <meta property="og:url" content="https://steersight-v2.vercel.app/game-guide/">
+  <meta property="og:title" content="SteerSight Game Guide: Hand Controls, Modes & Tips">
+  <meta property="og:description" content="A practical guide to webcam hand steering, keyboard controls, creative modes, and getting started with SteerSight.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SteerSight Game Guide: Hand Controls, Modes & Tips">
+  <meta name="twitter:description" content="Learn the controls, modes, setup, and tips for SteerSight’s webcam-powered driving game and creative studio.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SteerSight Game Guide: Hand Controls, Modes & Tips","url":"https://steersight-v2.vercel.app/game-guide/","description":"A practical guide to playing SteerSight, including hand steering, keyboard controls, creative modes, webcam setup, privacy, and troubleshooting.","isPartOf":{"@type":"WebSite","name":"SteerSight","url":"https://steersight-v2.vercel.app/"}}</script>
+  <title>SteerSight Game Guide: Hand Controls, Modes &amp; Tips</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Oxanium:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--bg:#07060d;--panel:#0f0c1a;--line:#2f2748;--text:#eceaf7;--muted:#948dad;--yellow:#fcee09;--cyan:#19e3ff;--font-body:'Chakra Petch',Bahnschrift,'Segoe UI',sans-serif;--font-display:Oxanium,'Chakra Petch',sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font-body)}
+    a{color:var(--cyan);text-underline-offset:.22em}
+    a:hover{color:var(--yellow)}
+    a:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
+    .wrap{width:min(100% - 2rem, 900px);margin-inline:auto}
+    .topbar{border-bottom:1px solid var(--line);background:var(--panel)}
+    .topbar-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .brand{font:800 1.15rem/1 var(--font-display);letter-spacing:.04em;color:var(--yellow);text-decoration:none}
+    .back-link{font-weight:600}
+    main{padding-block:clamp(2.75rem,7vw,5.5rem)}
+    .eyebrow{margin:0 0 .6rem;color:var(--cyan);font-size:.875rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+    h1,h2,h3{font-family:var(--font-display);line-height:1.2;text-wrap:balance}
+    h1{max-width:760px;margin:0;font-size:clamp(2.35rem,7vw,4.5rem);letter-spacing:-.035em}
+    .dek{max-width:700px;margin:1.25rem 0 0;color:var(--muted);font-size:1.15rem}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.75rem}
+    .button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:.65rem 1rem;border:1px solid var(--yellow);background:var(--yellow);color:var(--bg);font-weight:700;text-decoration:none}
+    .button.secondary{background:transparent;color:var(--text);border-color:var(--line)}
+    .toc{margin-top:3rem;padding:1.25rem 1.5rem;border:1px solid var(--line);background:var(--panel)}
+    .toc h2{margin:0 0 .5rem;font-size:1.2rem}
+    .toc ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.35rem 1.5rem;margin:.75rem 0 0;padding-left:1.25rem}
+    article{padding-top:2.5rem}
+    section{padding-block:1.8rem;border-bottom:1px solid var(--line);scroll-margin-top:1.5rem}
+    section:last-child{border-bottom:0}
+    h2{margin:0 0 .8rem;font-size:clamp(1.55rem,4vw,2rem)}
+    h3{margin:1.4rem 0 .45rem;font-size:1.2rem}
+    p{margin:.65rem 0}
+    ul,ol{padding-left:1.4rem}
+    li+li{margin-top:.35rem}
+    .callout{margin:1.1rem 0;padding:1rem 1.15rem;border-left:3px solid var(--cyan);background:var(--panel)}
+    .table-wrap{overflow-x:auto;margin:1rem 0}
+    table{width:100%;border-collapse:collapse;text-align:left}
+    th,td{padding:.7rem .8rem;border:1px solid var(--line);vertical-align:top}
+    th{color:var(--yellow);font-weight:700}
+    footer{padding-block:1.5rem 2.5rem;border-top:1px solid var(--line);color:var(--muted)}
+    footer p{margin:.25rem 0}
+    @media(max-width:560px){.topbar-inner{align-items:flex-start;flex-direction:column;justify-content:center;padding-block:.8rem}.toc ul{grid-template-columns:1fr}.table-wrap{margin-inline:-.25rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="/" aria-label="SteerSight home">STEERSIGHT</a>
+      <a class="back-link" href="/">Back to the game</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Player guide</p>
+      <h1>How to play SteerSight</h1>
+      <p class="dek">Steer a first-person highway game with your hands, or use a keyboard. Then switch to camera effects, face filters, air painting, and a gesture-controlled 3D world—all in your browser.</p>
+      <div class="hero-actions">
+        <a class="button" href="/">Open SteerSight</a>
+        <a class="button secondary" href="#controls">Jump to controls</a>
+      </div>
+    </header>
+    <nav class="toc" aria-label="On this page">
+      <h2>In this guide</h2>
+      <ul>
+        <li><a href="#getting-started">Get started</a></li>
+        <li><a href="#controls">Driving controls</a></li>
+        <li><a href="#hand-steering">Steer with your hands</a></li>
+        <li><a href="#modes">Explore the five modes</a></li>
+        <li><a href="#tips">Tips for smoother play</a></li>
+        <li><a href="#privacy">Camera and privacy</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </nav>
+    <article>
+      <section id="getting-started">
+        <h2>Get started</h2>
+        <ol>
+          <li>Open the <a href="/">SteerSight game</a> in a current desktop browser. A webcam is optional; keyboard controls work without one.</li>
+          <li>Choose <strong>Start with camera</strong> and allow camera access if you want hand steering and face tracking. Camera access requires a secure page such as HTTPS or localhost.</li>
+          <li>For a no-camera session, select <strong>Play with keyboard</strong>. Use the mode buttons in the header to switch between Drive, Studio, Filters, Paint, and Explore.</li>
+        </ol>
+        <p>SteerSight runs its tracking and game experience in the browser. The webcam is used for live interaction; video is not recorded or uploaded by the app.</p>
+      </section>
+      <section id="controls">
+        <h2>Driving controls</h2>
+        <p>The Drive mode is a first-person highway game with traffic, a cockpit dashboard, speed and gear readouts, and near-miss scoring. Use your keyboard at any time, whether or not the camera is active.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Keyboard</th><th scope="col">Action</th></tr></thead>
+          <tbody>
+            <tr><td>A / D or Left / Right</td><td>Steer left or right. Held keyboard steering overrides camera steering.</td></tr>
+            <tr><td>W or Up</td><td>Accelerate.</td></tr>
+            <tr><td>S or Down</td><td>Brake.</td></tr>
+            <tr><td>Space</td><td>Pause or resume.</td></tr>
+            <tr><td>R</td><td>Restart after a crash.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section id="hand-steering">
+        <h2>Steer with your hands</h2>
+        <p>Raise both hands in front of the camera as if holding an invisible steering wheel. The angle between your hands controls the steering direction: turn them clockwise to steer right and counterclockwise to steer left. If only one hand is visible, SteerSight can use its tilt as a fallback.</p>
+        <h3>Calibrate your neutral position</h3>
+        <p>Press <strong>Calibrate</strong>, hold your hands level, and keep still while the two-second calibration completes. This sets the straight-ahead angle. If the car drifts, recalibrate with your hands in a comfortable, level position.</p>
+        <h3>Adjust the response</h3>
+        <p>Use the controls panel to adjust the full-lock angle, dead zone, steering sensitivity, graphics quality, and frame rate. A larger dead zone ignores small movements near center; a lower full-lock angle reaches maximum steering sooner.</p>
+        <p>Head look and eye tracking can be toggled independently. If tracking feels jumpy, improve the lighting, keep both hands visible, and try a lower camera resolution or graphics setting.</p>
+      </section>
+      <section id="modes">
+        <h2>Explore the five modes</h2>
+        <h3>Drive</h3>
+        <p>Navigate a multi-lane highway, avoid traffic, and build your score. The cockpit displays speed, gear, steering, and other live driving information. Use keyboard controls whenever hand tracking is unavailable.</p>
+        <h3>Studio</h3>
+        <p>Make a camera-effect window with your fingers. Use both hands to frame a rectangle, ellipse, or diamond, or pinch and draw a shape with one hand. Choose from thermal, neon edges, pixelate, glitch, invert, matrix rain, starfield, magnify, and your own image or video. Save a snapshot or record a WebM clip.</p>
+        <h3>Filters</h3>
+        <p>Try six face-tracking effects: dog, cat, winter, cute, crown, and cyber visor. Face tracking works best when your face is well lit and facing the camera. Save a snapshot or record a clip.</p>
+        <h3>Paint</h3>
+        <p>Pinch your thumb and index finger to draw over the camera view. Choose from six colours or a rainbow brush, change brush size, undo a stroke, or clear the canvas. Mouse drawing is available without a camera.</p>
+        <h3>Explore</h3>
+        <p>Move around a small 3D island, pick up objects, and collect five crystals at the glowing pad. Pinch an object to pick it up and release to put it down. Pinch and drag empty ground to move, make a fist and drag to rotate, and use a two-hand pinch to zoom. Mouse controls are supported too. The optional AR background shows the camera behind the world.</p>
+      </section>
+      <section id="tips">
+        <h2>Tips for smoother play</h2>
+        <ul>
+          <li>Use an up-to-date Chromium-based browser such as Chrome or Edge for the best compatibility with camera and graphics features.</li>
+          <li>Place the camera near eye level and keep your hands inside its frame. Leave enough room to move your hands without leaving the image.</li>
+          <li>Use steady, even lighting so the hand and face trackers can see their landmarks clearly.</li>
+          <li>Start with the default sensitivity and change one slider at a time. Recalibrate after changing your posture or camera position.</li>
+          <li>If the scene slows down, choose Low graphics, reduce camera size, or switch to 30 FPS.</li>
+          <li>In Studio, Filters, Paint, and Explore, the driving simulation is paused while the selected creative mode is active.</li>
+        </ul>
+      </section>
+      <section id="privacy">
+        <h2>Camera use and privacy</h2>
+        <p>Camera access is optional and only begins after you choose a camera-start action and grant permission in the browser. SteerSight uses the live camera stream for hand and face tracking in the page; it does not record or upload your webcam video. Snapshot and recording controls create media locally when you choose to use them.</p>
+        <p>You can deny or revoke camera permission and continue with the keyboard or mouse features that do not require tracking. Camera access needs HTTPS on a deployed site, or localhost during local testing.</p>
+      </section>
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <h3>The camera will not start</h3>
+        <p>Check that the page is open over HTTPS, that the browser has permission to use the selected camera, and that another application is not blocking it. Reload after changing browser permissions.</p>
+        <h3>Hands are not detected reliably</h3>
+        <p>Improve the lighting, keep your hands fully in frame, and avoid backgrounds that blend into your hands. Try the lower camera-size setting if the device is under load.</p>
+        <h3>The car steers when my hands are level</h3>
+        <p>Press <strong>Calibrate</strong> and hold your hands level and still for two seconds. If small movements still cause steering, increase the dead zone or reduce steering sensitivity.</p>
+        <h3>The game is slow</h3>
+        <p>Lower graphics quality, reduce the camera size, or choose the 30 FPS setting. Closing other graphics-intensive tabs may also help.</p>
+        <div class="callout"><strong>Ready to play?</strong> <a href="/">Open SteerSight</a> and choose a mode.</div>
+      </section>
+    </article>
+  </main>
+  <footer><div class="wrap"><p>SteerSight is a browser-based gesture game and creative studio.</p><p><a href="/">Play SteerSight</a> · <a href="/robots.txt">Robots.txt</a> · <a href="/sitemap.xml">Sitemap</a></p></div></footer>
+</body>
+</html>
